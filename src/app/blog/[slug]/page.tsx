@@ -68,6 +68,68 @@ const ExerciseDemo = ({ value }: { value: any }) => {
   );
 };
 
+// Photos within the article body (as opposed to ExerciseDemo above, which is
+// specifically for an uploaded video/gif). Consecutive image blocks are
+// grouped into one row by groupImages() below, so a run of photos sits side
+// by side; each keeps its natural aspect ratio (after any Sanity crop) and
+// may carry a title above and a caption below. An image with `text` takes a
+// full line of its own, with that text beside it (stacked below on phones).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const PostImage = ({ value }: { value: any }) => {
+  const ref: string | undefined = value?.asset?._ref;
+  const dims = ref?.match(/-(\d+)x(\d+)-\w+$/);
+  if (!dims) return null;
+  const { top = 0, bottom = 0, left = 0, right = 0 } = value.crop ?? {};
+  const ratio = (Number(dims[2]) * (1 - top - bottom)) / (Number(dims[1]) * (1 - left - right));
+  return (
+    <figure className={value.text
+      ? `w-full flex flex-col ${value.textSide === 'left' ? 'sm:flex-row-reverse' : 'sm:flex-row'} sm:items-start gap-4 sm:gap-6`
+      : 'w-[200px] sm:w-[280px]'}>
+      <div className="w-[200px] sm:w-[280px] shrink-0">
+        {value.title && (
+          <p className="font-syne font-semibold text-funky-black text-sm mb-2">{value.title}</p>
+        )}
+        <div className="relative w-full" style={{ borderRadius: 6, overflow: 'hidden', background: '#f5f0eb' }}>
+          <Image
+            src={urlFor(value).width(560).url()}
+            alt={value.alt || ''}
+            width={560}
+            height={Math.round(560 * ratio)}
+            sizes="(min-width: 640px) 280px, 200px"
+            className="w-full h-auto block"
+          />
+        </div>
+        {value.caption && (
+          <figcaption className="font-syne italic text-gray-500 text-xs mt-2">{value.caption}</figcaption>
+        )}
+      </div>
+      {value.text && (
+        <p className="sm:flex-1 font-syne text-[16px] leading-[1.85] break-words" style={{ color: "#4b5563", fontWeight: 450 }}>{value.text}</p>
+      )}
+    </figure>
+  );
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const ImageRow = ({ value }: { value: any }) => (
+  <div className="my-8 flex flex-wrap items-start gap-x-6 gap-y-8">
+    {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+    {value.images.map((image: any) => <PostImage key={image._key} value={image} />)}
+  </div>
+);
+
+// Merge each run of consecutive `image` blocks into a single `imageRow`.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const groupImages = (body: any[]) =>
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  body.reduce((out: any[], block) => {
+    const last = out[out.length - 1];
+    if (block._type !== 'image') out.push(block);
+    else if (last?._type === 'imageRow') last.images.push(block);
+    else out.push({ _key: block._key, _type: 'imageRow', images: [block] });
+    return out;
+  }, []);
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const portableTextComponents: any = {
   block: {
@@ -81,10 +143,13 @@ const portableTextComponents: any = {
       <h3 className="text-lg md:text-xl font-semibold font-syne text-funky-black mt-8 mb-3">{children}</h3>
     ),
     h4: ({ children }: { children: React.ReactNode }) => (
-      <h4 className="text-base md:text-lg font-medium font-syne text-gray-800 mt-6 mb-2">{children}</h4>
+      <h4 className="text-base md:text-lg font-semibold font-syne text-gray-800 mt-6 mb-2">{children}</h4>
     ),
     normal: ({ children }: { children: React.ReactNode }) => (
-      <p className="font-syne text-[16px] leading-[1.85] mb-6" style={{ color: "#4b5563", fontWeight: 450, maxWidth: "95ch" }}>{children}</p>
+      <p className="font-syne text-[16px] leading-[1.85] mb-6 break-words" style={{ color: "#4b5563", fontWeight: 450, maxWidth: "95ch" }}>{children}</p>
+    ),
+    small: ({ children }: { children: React.ReactNode }) => (
+      <p className="font-syne text-[13px] leading-relaxed text-gray-500 mb-2.5 break-words" style={{ maxWidth: "95ch" }}>{children}</p>
     ),
     blockquote: ({ children }: { children: React.ReactNode }) => (
       <blockquote className="border-l-2 border-funky-black pl-6 my-8 text-gray-500 font-syne text-[16px] italic leading-relaxed">
@@ -110,6 +175,7 @@ const portableTextComponents: any = {
   },
   types: {
     exerciseDemo: ExerciseDemo,
+    imageRow: ImageRow,
   },
   marks: {
     strong: ({ children }: { children: React.ReactNode }) => (
@@ -143,7 +209,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       </div>
 
       {/* Hero — full-width image with overlaid title */}
-      <section data-nav-theme="default" className="relative w-full h-[40vh] min-h-[320px] md:h-[70vh] md:min-h-[500px] bg-funky-black">
+      <section data-nav-theme="default" className="relative w-full flex items-end min-h-[max(40vh,320px)] md:min-h-[max(70vh,500px)] bg-funky-black">
         {post.mainImage?.asset ? (
           <Image
             src={urlFor(post.mainImage.asset).width(1800).height(900).url()}
@@ -157,7 +223,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         )}
 
         {/* Title block */}
-        <div className="absolute bottom-0 left-0 w-full px-6 lg:px-16 pb-14 z-10">
+        <div className="relative w-full px-6 lg:px-16 pt-10 pb-14 z-10">
           <div className="max-w-4xl">
             {post.category && (
               <span className="inline-block text-[10px] uppercase tracking-[4px] text-white/70 font-syne mb-4">
@@ -199,7 +265,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       {/* Article body */}
       <article data-nav-theme="light" className="py-16 px-6 lg:px-16">
         <div className="mx-auto" style={{ maxWidth: "95ch" }}>
-          {post.body && <PortableText value={post.body} components={portableTextComponents} />}
+          {post.body && <PortableText value={groupImages(post.body)} components={portableTextComponents} />}
         </div>
       </article>
 

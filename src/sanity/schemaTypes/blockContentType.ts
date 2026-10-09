@@ -30,6 +30,7 @@ export const blockContentType = defineType({
         {title: 'H3', value: 'h3'},
         {title: 'H4', value: 'h4'},
         {title: 'Quote', value: 'blockquote'},
+        {title: 'Small (references)', value: 'small'},
       ],
       lists: [{title: 'Bullet', value: 'bullet'}],
       // Marks let you mark up inline text in the Portable Text Editor
@@ -69,6 +70,35 @@ export const blockContentType = defineType({
           name: 'alt',
           type: 'string',
           title: 'Alternative Text',
+        },
+        {
+          name: 'title',
+          type: 'string',
+          title: 'Title (shown above the image)',
+        },
+        {
+          name: 'caption',
+          type: 'string',
+          title: 'Caption (shown below the image)',
+        },
+        {
+          name: 'text',
+          type: 'text',
+          rows: 4,
+          title: 'Text (shown beside the image)',
+        },
+        {
+          name: 'textSide',
+          type: 'string',
+          title: 'Which side the text goes on',
+          options: {
+            list: [
+              {title: 'Right of the image', value: 'right'},
+              {title: 'Left of the image', value: 'left'},
+            ],
+            layout: 'radio',
+          },
+          initialValue: 'right',
         }
       ]
     }),
