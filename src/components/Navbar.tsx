@@ -62,10 +62,12 @@ export default function Navbar() {
   // the icon should stay white while it's open rather than follow bgTheme.
   const burgerTheme: NavTheme = isOpen ? 'default' : bgTheme;
 
+  // Services page stays live at /services (not deleted) but is hidden from
+  // the nav for now — re-add a { href: '/services', label: 'Services' }
+  // entry here when it's ready to use again.
   const links = [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
-    { href: '/services', label: 'Services' },
     { href: '/blog', label: 'Blog' },
     { href: '/contact', label: 'Contact' },
   ];
