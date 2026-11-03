@@ -10,6 +10,7 @@ const locations = [
     description: 'In-person sessions in a fully equipped, professional studio environment.',
     prices: ['60 min / EUR 65'],
     image: '/location-funky-studio.jpg',
+    address: 'Carrer de Roc Boronat, 1, 08005 Barcelona',
   },
   {
     title: 'Online Sessions',
@@ -20,7 +21,7 @@ const locations = [
   {
     title: 'At your place',
     description: 'Personalized treatment delivered in the comfort of your home.',
-    prices: ['60 min / EUR 90'],
+    prices: ['60 min / EUR 120'],
     image: '/location-at-your-place.jpg',
   },
 ];
@@ -80,6 +81,11 @@ export default function LocationSection() {
                 <span className="block text-sm sm:text-base font-normal text-gray-500 mt-1">
                   {loc.prices.join(' · ')}
                 </span>
+                {loc.address && (
+                  <span className="block text-xs sm:text-sm font-normal text-gray-400 mt-1">
+                    {loc.address}
+                  </span>
+                )}
               </button>
 
               {/* Static photo under each location — mobile/tablet only

@@ -5,8 +5,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: '/private/',
+      // /studio is the Sanity admin UI — nothing there is content for search.
+      disallow: ['/private/', '/studio'],
     },
-    sitemap: 'https://funkyphysio.com/sitemap.xml',
+    sitemap: 'https://www.funkyphysio.com/sitemap.xml',
   }
 }

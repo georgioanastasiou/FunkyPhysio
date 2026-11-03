@@ -150,10 +150,10 @@ export default function WhatWeDo() {
   useLayoutEffect(() => {
     const measure = () => {
       const el = textContentRef.current;
-      // Below xl the image/divider pairing is hidden entirely (see their
-      // `hidden xl:flex` / `xl:h-[...]` classes) — reset so a stale wide-
+      // Below lg the image/divider pairing is hidden entirely (see their
+      // `hidden lg:flex` / `lg:h-[...]` classes) — reset so a stale wide-
       // viewport measurement can't leak into that layout after a resize.
-      if (!el || window.innerWidth < 1280) { setMediaHeight(null); return; }
+      if (!el || window.innerWidth < 1024) { setMediaHeight(null); return; }
       setMediaHeight(el.getBoundingClientRect().height);
     };
     measure();
@@ -222,15 +222,15 @@ export default function WhatWeDo() {
             ))}
           </div>
 
-          {/* Divider — 3 segments. The image only renders at xl+ (hidden below
+          {/* Divider — 3 segments. The image only renders at lg+ (hidden below
               that), so only there does the divider match its height (the
               measured text-column span, same as the image) and center the
-              same way the image does; below xl it stretches full height same
+              same way the image does; below lg it stretches full height same
               as before, since there's no image to line up with. The clamp()
               is just the pre-measurement/SSR fallback — mediaHeight overrides
               it the instant useLayoutEffect measures the real text column. */}
           <div
-            className="flex flex-col self-stretch my-16 xl:self-center xl:my-0 xl:h-[clamp(320px,32vw,624px)] gap-1"
+            className="flex flex-col self-stretch my-16 lg:self-center lg:my-0 lg:h-[clamp(320px,32vw,624px)] gap-1"
             style={{ width: '1px', height: mediaHeight ? `${mediaHeight}px` : undefined }}
           >
             {services.map((_, i) => (
@@ -249,7 +249,7 @@ export default function WhatWeDo() {
               <div
                 key={s.label}
                 ref={(el) => { panelRefs.current[i] = el; }}
-                className="absolute inset-0 flex flex-row items-center justify-between gap-8 xl:gap-6 pl-4 pr-10 md:pr-16 lg:pr-24 xl:pr-10 py-16 lg:py-24 bg-[#EDE8DF]"
+                className="absolute inset-0 flex flex-row items-center justify-between gap-8 lg:gap-6 pl-4 pr-10 md:pr-16 lg:pr-24 xl:pr-10 py-16 lg:py-24 bg-[#EDE8DF]"
                 style={{ clipPath: i === 0 ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }}
               >
                 <div
@@ -287,7 +287,7 @@ export default function WhatWeDo() {
                 edges line up with the title and description exactly, without
                 the width ever exceeding its safe, collision-free size. The
                 aspect-square class is just the pre-measurement/SSR fallback. */}
-            <div className="absolute inset-0 hidden xl:flex items-center justify-end pr-10 md:pr-16 lg:pr-24 xl:pr-[clamp(118px,28vw_-_241px,300px)] py-16 lg:py-24 pointer-events-none">
+            <div className="absolute inset-0 hidden lg:flex items-center justify-end pr-10 md:pr-16 lg:pr-[clamp(60px,28vw_-_241px,300px)] py-16 lg:py-24 pointer-events-none">
               <div
                 className="relative w-[clamp(320px,32vw,624px)] aspect-square flex-shrink-0"
                 style={{ height: mediaHeight ? `${mediaHeight}px` : undefined }}

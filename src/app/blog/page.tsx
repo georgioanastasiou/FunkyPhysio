@@ -8,6 +8,7 @@ import { BlogPostsSkeleton } from '@/components/SkeletonLoader';
 export const metadata: Metadata = {
   title: 'Physiotherapy Blog - Health Tips & Advice',
   description: 'Expert physiotherapy advice, health tips, and wellness guidance from Funky Physio.',
+  alternates: { canonical: '/blog' },
 };
 
 async function BlogContent() {

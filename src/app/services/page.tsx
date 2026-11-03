@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Services',
   description: 'Injury Rehabilitation & Prevention, Desk Worker Reset, and Posture Correction Training — one-to-one physiotherapy sessions with George Anastasiou.',
+  alternates: { canonical: '/services' },
 };
 
 const services = [

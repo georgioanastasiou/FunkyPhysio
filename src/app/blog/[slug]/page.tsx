@@ -18,9 +18,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = await getBlogPost(slug);
   if (!post) return { title: 'Post Not Found' };
   return {
-    title: `${post.title} | Funky Physio`,
+    // Plain string — the root layout's title.template ("%s | Funky Physio")
+    // appends the suffix once. Appending it here too was the bug: it made
+    // every blog post's <title> read "X | Funky Physio | Funky Physio".
+    title: post.title,
     description: post.excerpt || post.title,
     keywords: post.seo?.keywords || [],
+    alternates: { canonical: `/blog/${slug}` },
   };
 }
 

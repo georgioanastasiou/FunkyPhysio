@@ -46,9 +46,10 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL('https://www.funkyphysio.com'),
-  alternates: {
-    canonical: '/',
-  },
+  // No blanket canonical here on purpose — every route sets its own below
+  // (that's the fix: previously every page pointed its canonical at '/',
+  // telling Google none of them, including the blog posts, were worth
+  // indexing separately from the homepage).
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -62,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://funkyphysio.com',
+    url: 'https://www.funkyphysio.com',
     title: 'Funky Physio - Professional Physiotherapy Services',
     description: 'Expert physiotherapy in Barcelona for sports injuries, chronic pain, and post-surgical recovery. Fisioterapeuta en Barcelona — personalized treatment plans to get you moving pain-free.',
     siteName: 'Funky Physio',
@@ -117,6 +118,8 @@ export default function RootLayout({
               "email": "george@funkyphysio.com",
               "address": {
                 "@type": "PostalAddress",
+                "streetAddress": "Carrer de Roc Boronat, 1",
+                "postalCode": "08005",
                 "addressLocality": "Barcelona",
                 "addressRegion": "Catalonia",
                 "addressCountry": "ES"
