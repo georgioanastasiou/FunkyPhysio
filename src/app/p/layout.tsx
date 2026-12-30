@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
 import '@/components/exercises/theme.css';
 
-// Run next to the database, in the EU.
-export const preferredRegion = 'fra1';
-
 // Deliberately generic: link previews must not show a client name or program title.
 export const metadata: Metadata = {
   title: { absolute: 'Funky Physio' },
