@@ -1,0 +1,23 @@
+/* Scoped to /admin and /p through the .fp-ex wrapper. */
+.fp-ex {
+  --lime: #f1ffab;
+  --aubergine: #412c46;
+  --aubergine-muted: #6b5570;
+  --aubergine-soft: #5a4360;
+  --aubergine-line: #8f7a95;
+  --aubergine-pale: #e3d8e6;
+  --aubergine-tint: #e9dfec;
+
+  min-height: 100dvh;
+  background: var(--lime);
+  color: var(--aubergine);
+}
+
+.fp-ex :focus-visible {
+  outline: 3px solid var(--aubergine);
+  outline-offset: 2px;
+}
+
+.fp-ex .on-dark :focus-visible {
+  outline-color: var(--lime);
+}

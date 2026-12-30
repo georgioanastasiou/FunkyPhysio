@@ -7,6 +7,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import Script from 'next/script';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import PublicOnly from '@/components/PublicOnly';
 
 const syne = Syne({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'] });
 const museoModerno = MuseoModerno({ 
@@ -142,30 +143,38 @@ export default function RootLayout({
         />
       </head>
       <body className={`${syne.className} ${museoModerno.variable} antialiased`} suppressHydrationWarning>
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-4VVBW0BEVL"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-4VVBW0BEVL');
-          `}
-        </Script>
+        <PublicOnly>
+          {/* Google Analytics */}
+          <Script
+            src="https://www.googletagmanager.com/gtag/js?id=G-4VVBW0BEVL"
+            strategy="afterInteractive"
+          />
+          <Script id="google-analytics" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-4VVBW0BEVL');
+            `}
+          </Script>
+        </PublicOnly>
 
         <ServiceWorkerCleanup />
-        <SmoothScroll />
+        <PublicOnly>
+          <SmoothScroll />
+        </PublicOnly>
         <div className="min-h-screen flex flex-col">
-          <Navbar />
+          <PublicOnly>
+            <Navbar />
+          </PublicOnly>
           <main className="flex-grow">
             {children}
           </main>
         </div>
-        <WhatsAppButton phone="34675335798" bgStyle="gradient" />
-        <SpeedInsights />
+        <PublicOnly>
+          <WhatsAppButton phone="34675335798" bgStyle="gradient" />
+          <SpeedInsights />
+        </PublicOnly>
       </body>
     </html>
   );
