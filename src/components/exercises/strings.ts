@@ -96,6 +96,7 @@ export const t = {
     tags: 'Tags, separated by commas',
     dose: 'Default dose',
     dosePlaceholder: '3 × 12 · every other day',
+    insertTimes: 'Insert ×',
     cues: 'Cues, one per line',
     video: 'Exercise video',
     removeVideo: 'Remove video',

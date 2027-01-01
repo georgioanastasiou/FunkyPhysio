@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { previewVideo, saveExercise, setArchived } from '@/server/exercises/actions';
@@ -23,6 +23,7 @@ export default function ExerciseForm({ exercise }: { exercise?: Exercise }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const doseInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let current = true;
@@ -43,6 +44,16 @@ export default function ExerciseForm({ exercise }: { exercise?: Exercise }) {
       .split(separator)
       .map((v) => v.trim())
       .filter(Boolean);
+
+  // Phone keyboards have no × key. It goes at the cursor while typing, otherwise at the end.
+  function insertTimes() {
+    const el = doseInput.current!;
+    const end = el.value.length;
+    const typing = document.activeElement === el;
+    el.setRangeText('×', typing ? (el.selectionStart ?? end) : end, typing ? (el.selectionEnd ?? end) : end, 'end');
+    setDose(el.value);
+    el.focus();
+  }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -101,16 +112,32 @@ export default function ExerciseForm({ exercise }: { exercise?: Exercise }) {
             <span className={label}>{t.form.tags}</span>
             <input className={input} value={tags} onChange={(e) => setTags(e.target.value)} />
           </label>
-          <label className="block">
-            <span className={label}>{t.form.dose}</span>
-            <input
-              required
-              className={input}
-              placeholder={t.form.dosePlaceholder}
-              value={dose}
-              onChange={(e) => setDose(e.target.value)}
-            />
-          </label>
+          <div>
+            <label htmlFor="dose" className={label}>
+              {t.form.dose}
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="dose"
+                ref={doseInput}
+                required
+                className={input}
+                placeholder={t.form.dosePlaceholder}
+                value={dose}
+                onChange={(e) => setDose(e.target.value)}
+              />
+              <button
+                type="button"
+                className={`${btn.secondary} shrink-0 text-xl`}
+                aria-label={t.form.insertTimes}
+                // Keeps the keyboard open and the cursor where it was.
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={insertTimes}
+              >
+                ×
+              </button>
+            </div>
+          </div>
           <label className="block">
             <span className={label}>{t.form.cues}</span>
             <textarea className={input} rows={4} value={cues} onChange={(e) => setCues(e.target.value)} />
