@@ -56,6 +56,7 @@ const guarded: Record<string, () => Promise<unknown>> = {
   createProgram: () => actions.createProgram({}),
   revokeProgram: () => actions.revokeProgram('x'),
   previewVideo: () => actions.previewVideo('abcdefgh'),
+  startVideoUpload: () => actions.startVideoUpload('x'),
 };
 
 describe('admin auth', () => {

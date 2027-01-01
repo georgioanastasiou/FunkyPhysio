@@ -18,7 +18,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node scripts/seed-exercises.mjs",
     "db:backup": "node scripts/backup-exercises.mjs",
-    "admin:password": "node scripts/set-admin.mjs"
+    "admin:password": "node scripts/set-admin.mjs",
+    "bunny:key": "node scripts/set-bunny-key.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.1.0",
@@ -55,6 +56,7 @@
     "sanity-plugin-hotspot-array": "^3.0.1",
     "stripe": "^20.0.0",
     "styled-components": "^6.1.19",
+    "tus-js-client": "^4.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

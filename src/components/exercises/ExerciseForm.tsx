@@ -9,6 +9,7 @@ import { BODY_PARTS, type BodyPart, type Exercise } from './types';
 import { t } from './strings';
 import { AdminHeader, btn, card, h1, input, label } from './ui';
 import Video from './Video';
+import VideoUpload from './VideoUpload';
 
 export default function ExerciseForm({ exercise }: { exercise?: Exercise }) {
   const router = useRouter();
@@ -21,11 +22,12 @@ export default function ExerciseForm({ exercise }: { exercise?: Exercise }) {
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     let current = true;
     setPreview(null);
-    if (!videoId.trim()) return;
+    if (!videoId) return;
     const timer = setTimeout(async () => {
       const url = await previewVideo(videoId);
       if (current) setPreview(url);
@@ -44,6 +46,7 @@ export default function ExerciseForm({ exercise }: { exercise?: Exercise }) {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
+    if (uploading) return;
     setBusy(true);
     setError('');
     try {
@@ -54,7 +57,7 @@ export default function ExerciseForm({ exercise }: { exercise?: Exercise }) {
           tags: clean(tags, ','),
           defaultDose: dose,
           cues: clean(cues, '\n'),
-          bunnyVideoId: videoId.trim() || null,
+          bunnyVideoId: videoId || null,
         },
         exercise?.id,
       );
@@ -112,23 +115,25 @@ export default function ExerciseForm({ exercise }: { exercise?: Exercise }) {
             <span className={label}>{t.form.cues}</span>
             <textarea className={input} rows={4} value={cues} onChange={(e) => setCues(e.target.value)} />
           </label>
-          <label className="block">
-            <span className={label}>{t.form.videoId}</span>
-            <input className={input} autoComplete="off" value={videoId} onChange={(e) => setVideoId(e.target.value)} />
-          </label>
+          <VideoUpload title={name} onUploaded={setVideoId} onBusyChange={setUploading} />
           {preview ? (
             <div className="aspect-video overflow-hidden rounded-[14px]">
-              <Video url={preview} title={name || t.form.videoId} />
+              <Video url={preview} title={name || t.form.video} />
             </div>
           ) : (
             <div className="flex aspect-video items-center justify-center rounded-[14px] bg-[var(--aubergine-tint)] p-4 text-center text-sm">
-              {videoId.trim() ? t.form.videoUnavailable : t.form.videoEmpty}
+              {videoId ? t.form.videoUnavailable : t.form.videoEmpty}
             </div>
+          )}
+          {videoId && !uploading && (
+            <button type="button" className={`${btn.secondary} w-full`} onClick={() => setVideoId('')}>
+              {t.form.removeVideo}
+            </button>
           )}
           <p role="alert" className="font-semibold">
             {error}
           </p>
-          <button type="submit" disabled={busy} className={`${btn.primary} w-full`}>
+          <button type="submit" disabled={busy || uploading} className={`${btn.primary} w-full`}>
             {t.form.save}
           </button>
         </form>

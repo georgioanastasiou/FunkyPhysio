@@ -10,7 +10,7 @@ import { BODY_PARTS } from '../../components/exercises/types';
 import { requireAdmin } from './auth';
 import * as repo from './repo';
 import { checkCredentials, createSessionToken, isConfigured, SESSION_COOKIE, SESSION_SECONDS } from './session';
-import { signedEmbedUrl } from './video';
+import { createVideoUpload, signedEmbedUrl, type SignedUpload } from './video';
 
 // Every export here is a public endpoint. Each one except login must call requireAdmin first.
 
@@ -101,4 +101,16 @@ export async function revokeProgram(programId: string) {
 export async function previewVideo(videoId: string): Promise<string | null> {
   await requireAdmin();
   return signedEmbedUrl(z.string().trim().max(64).parse(videoId));
+}
+
+export async function startVideoUpload(title: string): Promise<SignedUpload | { error: string }> {
+  await requireAdmin();
+  const name = text(120).safeParse(title.slice(0, 120));
+  if (!name.success) return { error: t.form.uploadFailed };
+  try {
+    return (await createVideoUpload(name.data)) ?? { error: t.form.uploadNotSetUp };
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    return { error: t.form.uploadFailed };
+  }
 }

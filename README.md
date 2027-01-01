@@ -63,14 +63,17 @@ Paid service with a monthly minimum; the app works without it and shows a placeh
 2. In the library's **Security** settings, turn on embed view token authentication, and add
    your domains (and `localhost` for testing) to the allowed domains.
 3. Set `BUNNY_LIBRARY_ID` and `BUNNY_TOKEN_KEY` (the "Token authentication key" on that page).
-4. Paste each video's ID into the exercise form. Playback links expire after one hour.
+4. Run `npm run bunny:key` in your own terminal and paste the library **API Key**. Videos are
+   then uploaded with the **Upload video** button on the exercise form; the file goes straight
+   from your device to Bunny. **Remove video** detaches it from the exercise (it stays in Bunny).
+   Playback links expire after one hour.
 
-### Going live (not done yet)
+### Going live
 
 1. Create the tables in the Neon `production` branch: run `npm run db:migrate` with
    `DATABASE_URL` set to the production connection string. Seed only if you want the samples.
 2. In Vercel, set `DATABASE_URL` (production branch), `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`,
-   `SESSION_SECRET` (a new one) and the Bunny variables.
+   `SESSION_SECRET` (a new one) and the Bunny variables (including `BUNNY_API_KEY` for upload).
 3. Review the exercises and add cues.
 4. Merge the branch and deploy.
 
